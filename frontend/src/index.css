@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Brand design tokens: use as bg-brand-navy, text-brand-gold, etc. */
+@theme {
+  --font-sans: "Poppins", system-ui, sans-serif;
+  --color-brand-navy: #0b1f4d;
+  --color-brand-deep: #08122b;
+  --color-brand-blue: #1d4ed8;
+  --color-brand-gold: #facc15;
+
+  /* Custom animations for the auth pages */
+  --animate-auth-float: auth-float 9s ease-in-out infinite;
+  --animate-auth-rise: auth-rise 0.7s ease both;
+
+  @keyframes auth-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-26px); }
+  }
+  @keyframes auth-rise {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+body {
+  background: #08122b;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}

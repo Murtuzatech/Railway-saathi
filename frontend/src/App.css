@@ -1,0 +1,235 @@
+/* Page wrapper with gradient background */
+.welcome {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh; /* Fixes mobile browser address bar cutoff */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 10%, #16409a 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, #0e5bd8 0%, transparent 40%),
+    #08122b;
+}
+
+/* Floating glow circles */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+  animation: float 9s ease-in-out infinite;
+}
+.orb1 { width: 280px; height: 280px; background: #facc15; top: -80px; right: 10%; opacity: 0.18; }
+.orb2 { width: 340px; height: 340px; background: #2563eb; bottom: 10%; left: -100px; animation-delay: -4s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+/* Top bar */
+.topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 32px;
+}
+.logo { font-weight: 700; font-size: 1.25rem; }
+.logo span, h1 span { color: #facc15; }
+
+/* Station-style digital clock */
+.clock {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  color: #facc15;
+  font-family: "Courier New", monospace;
+}
+
+/* Center content area */
+.hero {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px 80px;
+}
+
+/* Fade-and-rise entrance for every hero element */
+.hero > * { animation: rise 0.8s ease both; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Greeting badge */
+.badge {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.welcome-text {
+  margin-top: 28px;
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  opacity: 0.75;
+  animation-delay: 0.15s;
+}
+
+/* Main title scales with screen width */
+h1 {
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  animation-delay: 0.3s;
+}
+
+.tagline {
+  margin-top: 12px;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  opacity: 0.85;
+  animation-delay: 0.45s;
+}
+
+/* Feature chips */
+.chips {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 560px;
+}
+.chip {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  opacity: 0;
+  animation: rise 0.6s ease forwards;
+}
+
+/* Call-to-action button */
+.cta {
+  position: relative;
+  overflow: hidden;
+  margin-top: 36px;
+  padding: 16px 40px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 999px;
+  background: #facc15;
+  color: #0b1f4d;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(250, 204, 21, 0.35);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation-delay: 1.2s;
+}
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(250, 204, 21, 0.5);
+}
+
+/* Shine sweep across the button */
+.cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shine 3s infinite;
+}
+@keyframes shine {
+  0% { left: -80%; }
+  60%, 100% { left: 130%; }
+}
+
+/* Arrow nudges right on hover */
+.arrow { display: inline-block; transition: transform 0.2s; }
+.cta:hover .arrow { transform: translateX(5px); }
+
+/* Track area and moving train */
+.track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  z-index: 1;
+}
+.train {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  animation: drive 14s linear infinite;
+}
+@keyframes drive {
+  from { transform: translateX(-240px); }
+  to { transform: translateX(100vw); }
+}
+
+/* Rail line with sleepers */
+.rail {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 14px;
+  background:
+    repeating-linear-gradient(90deg, #475569 0 6px, transparent 6px 28px),
+    linear-gradient(#94a3b8, #94a3b8) top / 100% 3px no-repeat;
+  background-color: #1e293b;
+}
+
+/* Tablet: 601px to 900px */
+@media (max-width: 900px) {
+  .topbar { padding: 18px 24px; }
+  .chips { max-width: 480px; }
+}
+
+/* Mobile: up to 600px */
+@media (max-width: 600px) {
+  .topbar { padding: 14px 16px; }
+  .logo { font-size: 1.05rem; }
+  .clock { font-size: 0.8rem; padding: 6px 10px; }
+
+  .hero { padding: 0 16px 90px; }
+  .badge { font-size: 0.8rem; padding: 6px 14px; }
+  .welcome-text { font-size: 1rem; letter-spacing: 3px; }
+  .chip { font-size: 0.78rem; padding: 6px 12px; }
+
+  /* Full-width button is easier to tap on phones */
+  .cta { width: 100%; max-width: 320px; padding: 14px 24px; }
+
+  /* Smaller train and track on phones */
+  .track { height: 70px; }
+  .train { width: 150px; height: auto; }
+  .orb1, .orb2 { width: 200px; height: 200px; }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .chips { gap: 6px; }
+  h1 { font-size: 2.4rem; }
+}
